@@ -1,0 +1,50 @@
+.block-container { padding-top: 4.6rem; max-width: 1500px; }
+
+/* Banner */
+.hero {
+  background: radial-gradient(circle at 88% 50%, #2f86e6 0, #1757ac 18%, #0e3d7e 42%, #0b1f3a 78%);
+  border-radius: 18px; color: #fff; overflow: hidden; padding: 2rem 2.2rem; position: relative;
+}
+.hero h1 { max-width: 46rem; color: #fff; font-size: clamp(1.6rem, 3.2vw, 2.7rem); line-height: 1.15; margin: 0; padding: 0; }
+.hero p { color: #d8e6f8; font-size: 1.02rem; margin: .7rem 0 0; max-width: 46rem; }
+.hero .eyebrow { color: #9dc8f7; font-size: .85rem; font-weight: 600; margin: 0 0 .5rem; }
+.hero::after { /* seismic wave */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath d='M20 100h60l10-14 10 28 12-62 14 118 14-150 16 172 14-128 12 66 10-36 8 6h100' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") right center / auto 100% no-repeat;
+  content: ""; inset: 0; opacity: .4; position: absolute;
+}
+.hero > div:last-child { position: relative; z-index: 1; }
+@media (max-width: 1250px) { .hero::after { display: none; } }
+@media (max-width: 800px) { .hero { padding: 1.4rem; } }
+
+/* Cards */
+[class*="st-key-card_"], [class*="st-key-kpi_"] {
+  background: #fff; border: 1px solid #dde5f0; border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(14, 61, 126, .07); padding: 1rem 1.1rem;
+}
+[class*="st-key-kpi_"] { border-top: 4px solid #257de0; }
+[class*="st-key-kpi_"] [data-testid="stMetricValue"] { color: #0e3d7e; font-size: 1.9rem; font-weight: 700; }
+h3 { color: #0e3d7e; }
+
+/* Light motion: only transform and opacity change, so slower computers stay smooth */
+[class*="st-key-card_"], [class*="st-key-kpi_"] { transition: box-shadow .25s, transform .25s; }
+[class*="st-key-card_"]:hover, [class*="st-key-kpi_"]:hover { box-shadow: 0 10px 26px rgba(14, 61, 126, .16); }
+/* Chart cards must not use transform: it would trap Streamlit's full-screen view inside the card */
+[class*="st-key-kpi_"]:hover { transform: translateY(-3px); }
+.hero .pulse { height: 0; position: absolute; right: 128px; top: 50%; width: 0; z-index: 0; }
+.hero .pulse i {
+  animation: pulse 4s ease-out infinite; border: 2px solid #fff; border-radius: 50%;
+  height: 180px; left: -90px; opacity: 0; position: absolute; top: -90px; width: 180px;
+}
+.hero .pulse i + i { animation-delay: 2s; }
+[class*="st-key-kpi_"] { animation: arrive .6s ease-out backwards; }
+[class*="st-key-kpi_1"] { animation-delay: .08s; }
+[class*="st-key-kpi_2"] { animation-delay: .16s; }
+[class*="st-key-kpi_3"] { animation-delay: .24s; }
+[class*="st-key-kpi_4"] { animation-delay: .32s; }
+@keyframes pulse { from { opacity: .6; transform: scale(.1); } to { opacity: 0; transform: scale(1); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 1250px) { .hero .pulse { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero .pulse { display: none; }
+  [class*="st-key-kpi_"] { animation: none; }
+}
